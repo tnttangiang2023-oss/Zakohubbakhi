@@ -1,0 +1,992 @@
+--// ============================================================
+--// 🌈 ZAKOTONGHOPV2
+--// Mobile + PC | Drag | Hide | Reopen | Rainbow
+--// ============================================================
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+
+local LocalPlayer = Players.LocalPlayer
+
+--==============================================================
+-- CONFIG
+--==============================================================
+
+local HUB_NAME = "Zakotonghopv2"
+
+--==============================================================
+-- 🥚 STEAL AN EGG
+--==============================================================
+
+local StealAnEggScripts = {
+
+    {
+        Name = "StealAnEggs",
+        Code = [[
+loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/WhiteX1208/Scripts/refs/heads/main/StealAnEggs.luau"
+))()
+]]
+    },
+
+    {
+        Name = "Zako ServerHop",
+        Code = [[
+loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/tnttangiang2023-oss/SeverhopByzako/refs/heads/main/Zakohub"
+))()
+]]
+    },
+
+    {
+        Name = "NovaHub",
+        Code = [[
+loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/NovaHubRBLX/NovaHub/refs/heads/main/novahub.lua"
+))()
+]]
+    },
+
+    {
+        Name = "Luarmor Loader",
+        Code = [[
+loadstring(game:HttpGet(
+    "https://api.luarmor.net/files/v4/loaders/3fcb385d3c782d11837cb680ae2a3ea4.lua"
+))()
+]]
+    },
+
+    {
+        Name = "Fyy Community",
+        Code = [[
+loadstring(game:HttpGet(
+    "https://FyyCommunity.my.id"
+))()
+]]
+    },
+
+    {
+        Name = "Hoshi",
+        Code = [[
+loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/Fluxyyy333/HoshiOnTop/main/loader.lua"
+))()
+]]
+    },
+
+    {
+        Name = "MiirandaHub",
+        Code = [[
+loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/miirandahub/loader/refs/heads/main/stealaegg"
+))()
+]]
+    },
+
+    {
+        Name = "LennonHub",
+        Code = [[
+loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/lennonxscripts/lennonhub/main/stealaegg.lua"
+))()
+]]
+    }
+}
+
+--==============================================================
+-- 🍎 BLOX FRUIT
+--==============================================================
+
+local BloxFruitScripts = {
+
+    {
+        Name = "Redz Hub",
+        Code = [[
+local Settings = {
+    JoinTeam = "Pirates",
+    Translator = true
+}
+
+loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/PlockScripts/newredz/refs/heads/main/Main.luau"
+))(Settings)
+]]
+    },
+
+    {
+        Name = "PhucShin",
+        Code = [[
+repeat wait() until game:IsLoaded()
+    and game.Players.LocalPlayer
+
+loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/shinichi-dz/phucshinsayhi/refs/heads/main/Loader.lua"
+))()
+]]
+    },
+
+    {
+        Name = "Lemon Hub",
+        Key = "Key:Lemon-hub",
+        Code = [[
+loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/trieu1082/Lemon-hub/refs/heads/main/Lemon-hub-cute.lua"
+))()
+]]
+    },
+
+    {
+        Name = "GravityHub",
+        Code = [[
+loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/Dev-GravityHub/BloxFruit/refs/heads/main/Main.lua"
+))()
+]]
+    }
+}
+
+--==============================================================
+-- GUI
+--==============================================================
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = HUB_NAME
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+pcall(function()
+    ScreenGui.Parent = game:GetService("CoreGui")
+end)
+
+if not ScreenGui.Parent then
+    ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+end
+
+--==============================================================
+-- MAIN
+--==============================================================
+
+local Main = Instance.new("Frame")
+Main.Name = "Main"
+Main.Size = UDim2.fromOffset(310, 390)
+Main.Position = UDim2.new(0.5, -155, 0.5, -195)
+Main.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+Main.BorderSizePixel = 0
+Main.Active = true
+Main.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 8)
+MainCorner.Parent = Main
+
+local Stroke = Instance.new("UIStroke")
+Stroke.Thickness = 2.5
+Stroke.Parent = Main
+
+--==============================================================
+-- 🌈 RAINBOW
+--==============================================================
+
+task.spawn(function()
+
+    local hue = 0
+
+    while ScreenGui.Parent do
+
+        hue = (hue + 0.008) % 1
+
+        Stroke.Color = Color3.fromHSV(hue, 1, 1)
+
+        task.wait()
+    end
+
+end)
+
+--==============================================================
+-- TITLE
+--==============================================================
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -50, 0, 38)
+Title.Position = UDim2.fromOffset(8, 3)
+Title.BackgroundTransparency = 1
+Title.Text = "🌈 @Zako👻 — Script tổng hợp"
+Title.TextSize = 16
+Title.Font = Enum.Font.GothamBold
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = Main
+
+task.spawn(function()
+
+    local hue = 0
+
+    while Title.Parent do
+
+        hue = (hue + 0.008) % 1
+
+        Title.TextColor3 = Color3.fromHSV(
+            hue,
+            1,
+            1
+        )
+
+        task.wait()
+    end
+
+end)
+
+--==============================================================
+-- ❌ HIDE BUTTON
+--==============================================================
+
+local HideButton = Instance.new("TextButton")
+HideButton.Size = UDim2.fromOffset(32, 30)
+HideButton.Position = UDim2.new(1, -38, 0, 7)
+HideButton.BackgroundColor3 = Color3.fromRGB(30, 30, 38)
+HideButton.Text = "—"
+HideButton.TextColor3 = Color3.new(1, 1, 1)
+HideButton.TextSize = 18
+HideButton.Font = Enum.Font.GothamBold
+HideButton.Parent = Main
+
+local HideCorner = Instance.new("UICorner")
+HideCorner.CornerRadius = UDim.new(0, 6)
+HideCorner.Parent = HideButton
+
+--==============================================================
+-- 👻 REOPEN BUTTON
+--==============================================================
+
+local Reopen = Instance.new("TextButton")
+Reopen.Name = "ReopenButton"
+Reopen.Size = UDim2.fromOffset(52, 52)
+Reopen.Position = UDim2.new(0, 15, 0.5, -26)
+Reopen.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+Reopen.Text = "👻"
+Reopen.TextSize = 25
+Reopen.Visible = false
+Reopen.Active = true
+Reopen.Parent = ScreenGui
+
+local ReopenCorner = Instance.new("UICorner")
+ReopenCorner.CornerRadius = UDim.new(1, 0)
+ReopenCorner.Parent = Reopen
+
+local ReopenStroke = Instance.new("UIStroke")
+ReopenStroke.Thickness = 2
+ReopenStroke.Parent = Reopen
+
+task.spawn(function()
+
+    local hue = 0
+
+    while ScreenGui.Parent do
+
+        hue = (hue + 0.01) % 1
+
+        ReopenStroke.Color =
+            Color3.fromHSV(hue, 1, 1)
+
+        task.wait()
+    end
+
+end)
+
+--==============================================================
+-- DRAG FUNCTION
+--==============================================================
+
+local function MakeDraggable(Object)
+
+    local dragging = false
+    local dragStart
+    local startPos
+
+    Object.InputBegan:Connect(function(input)
+
+        if input.UserInputType ==
+            Enum.UserInputType.MouseButton1
+        or input.UserInputType ==
+            Enum.UserInputType.Touch then
+
+            dragging = true
+
+            dragStart = input.Position
+            startPos = Object.Position
+
+        end
+    end)
+
+    Object.InputEnded:Connect(function(input)
+
+        if input.UserInputType ==
+            Enum.UserInputType.MouseButton1
+        or input.UserInputType ==
+            Enum.UserInputType.Touch then
+
+            dragging = false
+
+        end
+    end)
+
+    UIS.InputChanged:Connect(function(input)
+
+        if not dragging then
+            return
+        end
+
+        if input.UserInputType ~=
+            Enum.UserInputType.MouseMovement
+        and input.UserInputType ~=
+            Enum.UserInputType.Touch then
+
+            return
+        end
+
+        local delta =
+            input.Position - dragStart
+
+        Object.Position = UDim2.new(
+
+            startPos.X.Scale,
+            startPos.X.Offset + delta.X,
+
+            startPos.Y.Scale,
+            startPos.Y.Offset + delta.Y
+        )
+
+    end)
+
+end
+
+MakeDraggable(Main)
+MakeDraggable(Reopen)
+
+--==============================================================
+-- HIDE / SHOW
+--==============================================================
+
+HideButton.MouseButton1Click:Connect(function()
+
+    Main.Visible = false
+    Reopen.Visible = true
+
+end)
+
+Reopen.MouseButton1Click:Connect(function()
+
+    Main.Visible = true
+    Reopen.Visible = false
+
+end)
+
+--==============================================================
+-- TAB BAR
+--==============================================================
+
+local TabBar = Instance.new("Frame")
+TabBar.Size = UDim2.new(1, -16, 0, 40)
+TabBar.Position = UDim2.fromOffset(8, 45)
+TabBar.BackgroundTransparency = 1
+TabBar.Parent = Main
+
+local TabLayout = Instance.new("UIListLayout")
+TabLayout.FillDirection =
+    Enum.FillDirection.Horizontal
+
+TabLayout.HorizontalAlignment =
+    Enum.HorizontalAlignment.Center
+
+TabLayout.Padding = UDim.new(0, 5)
+TabLayout.Parent = TabBar
+
+--==============================================================
+-- CONTENT
+--==============================================================
+
+local Content = Instance.new("ScrollingFrame")
+Content.Size = UDim2.new(1, -16, 1, -92)
+Content.Position = UDim2.fromOffset(8, 88)
+Content.BackgroundTransparency = 1
+Content.BorderSizePixel = 0
+Content.ScrollBarThickness = 3
+Content.AutomaticCanvasSize =
+    Enum.AutomaticSize.Y
+Content.CanvasSize = UDim2.new()
+Content.Parent = Main
+
+local ContentLayout = Instance.new("UIListLayout")
+ContentLayout.Padding = UDim.new(0, 6)
+ContentLayout.Parent = Content
+
+--==============================================================
+-- CLEAR
+--==============================================================
+
+local function ClearContent()
+
+    for _, obj in ipairs(Content:GetChildren()) do
+
+        if obj:IsA("GuiObject") then
+            obj:Destroy()
+        end
+
+    end
+
+end
+
+--==============================================================
+-- CLIPBOARD
+--==============================================================
+
+local function CopyCode(code)
+
+    if setclipboard then
+
+        pcall(function()
+            setclipboard(code)
+        end)
+
+    elseif toclipboard then
+
+        pcall(function()
+            toclipboard(code)
+        end)
+
+    else
+
+        warn(
+            "[Zako] Executor không hỗ trợ clipboard."
+        )
+
+    end
+
+end
+
+--==============================================================
+-- EXECUTE
+--==============================================================
+
+local function ExecuteCode(code)
+
+    local success, err = pcall(function()
+
+        local fn = loadstring(code)
+
+        if not fn then
+            error("loadstring không khả dụng.")
+        end
+
+        fn()
+
+    end)
+
+    if not success then
+
+        warn(
+            "[Zako] Script Error:",
+            err
+        )
+
+    end
+
+end
+
+--==============================================================
+-- SCRIPT BUTTON
+--==============================================================
+
+local function CreateScriptButton(data)
+
+    local Height = data.Key and 50 or 43
+
+    local Button = Instance.new("TextButton")
+
+    Button.Size =
+        UDim2.new(1, -4, 0, Height)
+
+    Button.BackgroundColor3 =
+        Color3.fromRGB(27, 27, 34)
+
+    Button.BorderSizePixel = 0
+    Button.Text = ""
+    Button.AutoButtonColor = false
+    Button.Parent = Content
+
+    local Corner = Instance.new("UICorner")
+    Corner.CornerRadius =
+        UDim.new(0, 6)
+
+    Corner.Parent = Button
+
+    local NameLabel = Instance.new("TextLabel")
+
+    NameLabel.Size =
+        UDim2.new(1, -60, 0, 25)
+
+    NameLabel.Position =
+        UDim2.fromOffset(
+            12,
+            data.Key and 2 or 9
+        )
+
+    NameLabel.BackgroundTransparency = 1
+    NameLabel.Text = data.Name
+    NameLabel.TextColor3 =
+        Color3.new(1, 1, 1)
+
+    NameLabel.TextSize = 14
+    NameLabel.Font =
+        Enum.Font.GothamBold
+
+    NameLabel.TextXAlignment =
+        Enum.TextXAlignment.Left
+
+    NameLabel.Parent = Button
+
+    if data.Key then
+
+        local KeyLabel =
+            Instance.new("TextLabel")
+
+        KeyLabel.Size =
+            UDim2.new(1, -60, 0, 17)
+
+        KeyLabel.Position =
+            UDim2.fromOffset(12, 27)
+
+        KeyLabel.BackgroundTransparency = 1
+        KeyLabel.Text = data.Key
+
+        KeyLabel.TextColor3 =
+            Color3.fromRGB(
+                170,
+                170,
+                180
+            )
+
+        KeyLabel.TextSize = 10
+
+        KeyLabel.Font =
+            Enum.Font.Gotham
+
+        KeyLabel.TextXAlignment =
+            Enum.TextXAlignment.Left
+
+        KeyLabel.Parent = Button
+
+    end
+
+    -- COPY BUTTON
+
+    local Copy =
+        Instance.new("TextButton")
+
+    Copy.Size =
+        UDim2.fromOffset(42, 30)
+
+    Copy.Position =
+        UDim2.new(
+            1,
+            -47,
+            0.5,
+            -15
+        )
+
+    Copy.BackgroundColor3 =
+        Color3.fromRGB(
+            45,
+            45,
+            55
+        )
+
+    Copy.Text = "📋"
+    Copy.TextSize = 15
+    Copy.Parent = Button
+
+    local CopyCorner =
+        Instance.new("UICorner")
+
+    CopyCorner.CornerRadius =
+        UDim.new(0, 5)
+
+    CopyCorner.Parent = Copy
+
+    -- RUN
+
+    Button.MouseButton1Click:Connect(function()
+
+        ExecuteCode(data.Code)
+
+    end)
+
+    -- COPY
+
+    Copy.MouseButton1Click:Connect(function()
+
+        CopyCode(data.Code)
+
+        Copy.Text = "✓"
+
+        task.delay(1, function()
+
+            if Copy.Parent then
+                Copy.Text = "📋"
+            end
+
+        end)
+
+    end)
+
+end
+
+--==============================================================
+-- TAB BUTTON
+--==============================================================
+
+local function CreateTab(name)
+
+    local Button =
+        Instance.new("TextButton")
+
+    Button.Size =
+        UDim2.fromOffset(94, 34)
+
+    Button.BackgroundColor3 =
+        Color3.fromRGB(25, 25, 32)
+
+    Button.Text = name
+
+    Button.TextColor3 =
+        Color3.new(1, 1, 1)
+
+    Button.TextSize = 11
+
+    Button.Font =
+        Enum.Font.GothamBold
+
+    Button.Parent = TabBar
+
+    local Corner =
+        Instance.new("UICorner")
+
+    Corner.CornerRadius =
+        UDim.new(0, 6)
+
+    Corner.Parent = Button
+
+    return Button
+
+end
+
+local EggTab =
+    CreateTab("🥚 STEAL")
+
+local BloxTab =
+    CreateTab("🍎 BLOX")
+
+local MakeTab =
+    CreateTab("🛠 TÔI LÀM")
+
+--==============================================================
+-- STEAL TAB
+--==============================================================
+
+local function ShowSteal()
+
+    ClearContent()
+
+    for _, data in ipairs(
+        StealAnEggScripts
+    ) do
+
+        CreateScriptButton(data)
+
+    end
+
+end
+
+--==============================================================
+-- BLOX TAB
+--==============================================================
+
+local function ShowBlox()
+
+    ClearContent()
+
+    for _, data in ipairs(
+        BloxFruitScripts
+    ) do
+
+        CreateScriptButton(data)
+
+    end
+
+end
+
+--==============================================================
+-- ZAKO COPY
+--==============================================================
+
+local function ShowZakoCopy()
+
+    ClearContent()
+
+    local Info =
+        Instance.new("TextLabel")
+
+    Info.Size =
+        UDim2.new(1, -4, 0, 35)
+
+    Info.BackgroundTransparency = 1
+
+    Info.Text =
+        "👻 Zako Copy — nhập DisplayName"
+
+    Info.TextColor3 =
+        Color3.new(1, 1, 1)
+
+    Info.TextSize = 12
+
+    Info.Font =
+        Enum.Font.GothamBold
+
+    Info.TextWrapped = true
+
+    Info.Parent = Content
+
+    local Input =
+        Instance.new("TextBox")
+
+    Input.Size =
+        UDim2.new(1, -4, 0, 42)
+
+    Input.BackgroundColor3 =
+        Color3.fromRGB(25, 25, 32)
+
+    Input.PlaceholderText =
+        "Nhập DisplayName..."
+
+    Input.PlaceholderColor3 =
+        Color3.fromRGB(
+            130,
+            130,
+            140
+        )
+
+    Input.Text = ""
+
+    Input.TextColor3 =
+        Color3.new(1, 1, 1)
+
+    Input.TextSize = 13
+
+    Input.Font =
+        Enum.Font.Gotham
+
+    Input.ClearTextOnFocus = false
+
+    Input.Parent = Content
+
+    local InputCorner =
+        Instance.new("UICorner")
+
+    InputCorner.CornerRadius =
+        UDim.new(0, 6)
+
+    InputCorner.Parent = Input
+
+    local CopyAvatar =
+        Instance.new("TextButton")
+
+    CopyAvatar.Size =
+        UDim2.new(1, -4, 0, 43)
+
+    CopyAvatar.BackgroundColor3 =
+        Color3.fromRGB(
+            35,
+            35,
+            45
+        )
+
+    CopyAvatar.Text =
+        "👤 COPY AVATAR"
+
+    CopyAvatar.TextColor3 =
+        Color3.new(1, 1, 1)
+
+    CopyAvatar.TextSize = 13
+
+    CopyAvatar.Font =
+        Enum.Font.GothamBold
+
+    CopyAvatar.Parent = Content
+
+    local CopyCorner =
+        Instance.new("UICorner")
+
+    CopyCorner.CornerRadius =
+        UDim.new(0, 6)
+
+    CopyCorner.Parent = CopyAvatar
+
+    local Status =
+        Instance.new("TextLabel")
+
+    Status.Size =
+        UDim2.new(1, -4, 0, 38)
+
+    Status.BackgroundTransparency = 1
+
+    Status.Text =
+        "Trạng thái: Chưa chọn người chơi"
+
+    Status.TextColor3 =
+        Color3.fromRGB(
+            180,
+            180,
+            180
+        )
+
+    Status.TextSize = 11
+
+    Status.Font =
+        Enum.Font.Gotham
+
+    Status.TextWrapped = true
+
+    Status.Parent = Content
+
+    --==========================================================
+    -- FIND PLAYER
+    --==========================================================
+
+    local function FindPlayer(displayName)
+
+        local search =
+            string.lower(
+                displayName
+            )
+
+        for _, player in ipairs(
+            Players:GetPlayers()
+        ) do
+
+            if string.lower(
+                player.DisplayName
+            ) == search then
+
+                return player
+
+            end
+
+        end
+
+        return nil
+
+    end
+
+    --==========================================================
+    -- COPY AVATAR
+    --==========================================================
+
+    CopyAvatar.MouseButton1Click:Connect(function()
+
+        local target =
+            FindPlayer(Input.Text)
+
+        if not target then
+
+            Status.Text =
+                "❌ Không tìm thấy DisplayName."
+
+            return
+        end
+
+        local character =
+            LocalPlayer.Character
+
+        if not character then
+
+            Status.Text =
+                "❌ Nhân vật chưa sẵn sàng."
+
+            return
+        end
+
+        local humanoid =
+            character:FindFirstChildOfClass(
+                "Humanoid"
+            )
+
+        if not humanoid then
+
+            Status.Text =
+                "❌ Không tìm thấy Humanoid."
+
+            return
+        end
+
+        local success, description =
+            pcall(function()
+
+                return Players:
+                    GetHumanoidDescriptionFromUserId(
+                        target.UserId
+                    )
+
+            end)
+
+        if not success
+        or not description then
+
+            Status.Text =
+                "❌ Không lấy được avatar."
+
+            return
+        end
+
+        local applied, err =
+            pcall(function()
+
+                humanoid:ApplyDescription(
+                    description
+                )
+
+            end)
+
+        if applied then
+
+            Status.Text =
+                "✅ Đã copy avatar của @" ..
+                target.DisplayName
+
+        else
+
+            Status.Text =
+                "❌ Lỗi: " ..
+                tostring(err)
+
+        end
+
+    end)
+
+end
+
+--==============================================================
+-- TAB EVENTS
+--==============================================================
+
+EggTab.MouseButton1Click:Connect(
+    ShowSteal
+)
+
+BloxTab.MouseButton1Click:Connect(
+    ShowBlox
+)
+
+MakeTab.MouseButton1Click:Connect(
+    ShowZakoCopy
+)
+
+--===========================================================
